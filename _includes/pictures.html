@@ -1,6 +1,12 @@
-<title>wfnian的主页</title>
-<script src="https://libs.baidu.com/jquery/2.1.4/jquery.min.js"></script>
-<script>$(function () { $('img').click(function () { window.open($(this).attr('src')) }); });</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.show img').forEach(function (img) {
+      img.addEventListener('click', function () {
+        if (img.src) window.open(img.src, '_blank', 'noopener');
+      });
+    });
+  });
+</script>
 
 
 <style type="text/css">

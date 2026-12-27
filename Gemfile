@@ -1,8 +1,10 @@
-source "https://gems.ruby-china.com/"
+source "https://rubygems.org"
 
-require 'json'
-require 'open-uri'
-# versions = JSON.parse(open('https://pages.github.com/versions.json').read)
-gem 'github-pages', 228, group: :jekyll_plugins
-
+gem "jekyll", "~> 4.3"
 gem "webrick", "~> 1.8"
+
+group :jekyll_plugins do
+  gem "jekyll-feed"
+  gem "jekyll-paginate"
+  gem "jekyll-seo-tag"
+end

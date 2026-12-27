@@ -17,7 +17,7 @@ title: wfnian
 description: > # this means to ignore newlines until "baseurl:"
   <b>点击左上"☰"菜单或轻滑屏幕左侧查看更多</b>.
 baseurl: ""
-url: "https://blogwfnian.github.io"
+url: "https://wfnian.cloud.run"
 permalink: /:year/:month/:day/:title
 # repository: wfnian/blogwfnian.github.io
 paginate: 6
@@ -33,10 +33,12 @@ plugins:
   - jekyll-feed
   - jekyll-paginate
   - jekyll-seo-tag
-  - jekyll-sitemap
 exclude:
   - Gemfile
   - Gemfile.lock
+  - pictures.py
+  - README.md
+  - CNAME
 sass:
   style: compressed
 future: true
