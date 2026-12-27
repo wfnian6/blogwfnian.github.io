@@ -39,6 +39,7 @@ exclude:
   - pictures.py
   - README.md
   - CNAME
+  - .pages.yml
 sass:
   style: compressed
 future: true

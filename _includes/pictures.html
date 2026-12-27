@@ -277,6 +277,44 @@
   });
 </script>
 
+{% assign seen_urls = "|" %}
+{% for post in site.posts %}
+  {% assign post_imgs = "" %}
+  {% assign img_parts = post.content | split: "<img" %}
+  {% for part in img_parts %}
+    {% unless forloop.first %}
+      {% assign tag = part | split: ">" | first %}
+      {% assign src = "" %}
+      {% if tag contains 'src="' %}
+        {% assign src = tag | split: 'src="' | last | split: '"' | first %}
+      {% elsif tag contains "src='" %}
+        {% assign src = tag | split: "src='" | last | split: "'" | first %}
+      {% endif %}
+      {% assign src_key = "|" | append: src | append: "|" %}
+      {% if src != "" %}
+        {% unless src contains "image_emoticon" or src contains "img.shields.io" or src contains "BDE_Smiley" or seen_urls contains src_key %}
+          {% assign seen_urls = seen_urls | append: src | append: "|" %}
+          {% if post_imgs == "" %}
+            {% assign post_imgs = src %}
+          {% else %}
+            {% assign post_imgs = post_imgs | append: "|||" | append: src %}
+          {% endif %}
+        {% endunless %}
+      {% endif %}
+    {% endunless %}
+  {% endfor %}
+  {% if post_imgs != "" %}
+    {% assign img_list = post_imgs | split: "|||" %}
+<div class="day">
+    <div class="date">{{ post.date | date: "%Y年%m月%d日" }} | <a href="{{ site.baseurl }}{{ post.url }}" style="color: inherit; text-decoration: underline;">{{ post.title }}</a></div>
+    <div class="show">
+        {% for img_url in img_list %}
+        <div class="list"><img src="{{ img_url }}" loading="lazy" alt="{{ post.title | escape }}"></div>
+        {% endfor %}
+    </div>
+</div>
+  {% endif %}
+{% endfor %}
 
 <div class="day">
     <div class="date">2021年10月16日 | 北京市 </div>
